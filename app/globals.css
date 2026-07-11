@@ -1,26 +1,96 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-paper: #fbf8f1;
+  --color-card: #fffdf8;
+  --color-ink: #182226;
+  --color-ink-soft: #5a6a74;
+  --color-amber: #f2a900;
+  --color-amber-deep: #9a6f00;
+  --color-rule: #e7dfce;
+  --color-rule-strong: #d5c9ae;
+
+  --font-display: var(--font-bricolage), ui-sans-serif, sans-serif;
+  --font-body: var(--font-public-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-spline-mono), ui-monospace, monospace;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Every cost figure on the site: mono, tabular, aligned. */
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+/* Hairline-ruled data tables, almanac style */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+.data-table th {
+  font-weight: 600;
+  text-align: left;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-ink-soft);
+  padding: 0.5rem 0.75rem;
+  border-bottom: 2px solid var(--color-ink);
+}
+.data-table td {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--color-rule);
+}
+.data-table tbody tr:hover {
+  background: rgba(242, 169, 0, 0.07);
+}
+.data-table td.num,
+.data-table th.num {
+  text-align: right;
+}
+
+/* Long-form article prose */
+.prose-energy p {
+  margin: 1rem 0;
+  line-height: 1.75;
+  max-width: 68ch;
+}
+.prose-energy h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.45rem;
+  margin: 2.5rem 0 0.75rem;
+  letter-spacing: -0.01em;
+}
+.prose-energy ul {
+  margin: 1rem 0;
+  list-style: none;
+}
+.prose-energy ul li {
+  position: relative;
+  margin: 0.55rem 0;
+  line-height: 1.65;
+  max-width: 65ch;
+  padding-left: 1.1rem;
+}
+.prose-energy ul li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 0.45rem;
+  height: 0.45rem;
+  background: var(--color-amber);
 }

@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# WattTally — Home Energy Cost Hub
 
-## Getting Started
+Electricity running-cost calculators built on current EIA state-level residential
+rates. This is the **Phase 3 probe site**: 16 pages shipped to measure Google's
+response over 28 days before the full build-out.
 
-First, run the development server:
+## Run
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev    # http://localhost:3000  (run from THIS directory, not the parent)
+npm run build  # must pass before any deploy
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Structure
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `lib/rates.ts` — EIA residential ¢/kWh by state (**April 2026** vintage)
+- `lib/appliances.ts` — appliance specs + all page prose/FAQs (the content layer)
+- `lib/cost.ts` — the single formula every number on the site flows through
+- `lib/site.ts` — brand, canonical URL, contact email, data vintage
+- `app/cost-to-run/[slug]` — the 8 appliance money pages (SSG)
+- `app/ev-charging-cost` — EV page with its own calculator
+- `components/CostCalculator.tsx`, `EvCalculator.tsx` — the only client JS on the site
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Before deploy (owner actions)
 
-## Learn More
+1. Buy the domain, set `site.url` + `contactEmail` in `lib/site.ts`, rebuild.
+2. Work through `REVIEW-CHECKLIST.md` — no page ships unreviewed.
+3. Deploy to Vercel (free tier): `vercel` or connect the git repo. All pages are
+   static; no env vars needed.
+4. Add the domain to Google Search Console, submit `/sitemap.xml`, request
+   indexing on all 16 URLs. Add GA4.
 
-To learn more about Next.js, take a look at the following resources:
+## The 28-day probe (pass/fail, from the Phase 3 plan)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Clock starts at first indexed page. At day 28:
+**Pass:** ≥7/11 content pages indexed · ≥500 GSC impressions · ≥3 queries at
+avg position ≤30 · ≥15 clicks · ≥70% tier-1 impressions.
+**Fail (switch niches):** <200 impressions with normal indexing, or 0 queries in
+top 30, or <50% tier-1 share.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Monthly data refresh
 
-## Deploy on Vercel
+EIA publishes Electric Power Monthly near month-end. Update `lib/rates.ts` and
+`RATES_VINTAGE` in `lib/site.ts` from
+[Table 5.6.A](https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a),
+rebuild, redeploy. (Later: automate via the EIA open-data API + scheduled build.)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Do not (AdSense account protection)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- No ads until AdSense approval — and never on thin/error pages
+- No bought traffic, no click prompts, no "support us" near future ad slots
+- No mass programmatic rollout on the young domain; state-level pages come
+  *after* approval, in reviewed batches
